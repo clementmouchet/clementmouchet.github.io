@@ -8,10 +8,10 @@
 :root {
     color-scheme: light dark;
     --mint: light-dark(#008469, #5cf4c6);
-    --ink: light-dark(#131827, #f8f9ff);
-    --secondary: light-dark(#525d74, #bac0d2);
-    --muted: light-dark(#66718a, #989fb4);
-    --border: light-dark(#24335525, #ffffff27);
+    --ink: light-dark(#202020, #f8f9ff);
+    --secondary: light-dark(#5c5c5c, #bac0d2);
+    --muted: light-dark(#707070, #989fb4);
+    --border: light-dark(#20202026, #ffffff27);
     --edge: clamp(18px, 3.2vw, 60px);
     --top: max(env(safe-area-inset-top), clamp(18px, 4vh, 44px));
 }
@@ -27,7 +27,7 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
     padding: 82px 0 max(82px, 8vh);
-    background: light-dark(#eff3fa, #090b13) radial-gradient(ellipse at 50% 42%, light-dark(#fff, #121524), transparent 70%);
+    background: light-dark(#e8e8e8, #090b13) radial-gradient(ellipse at 50% 42%, light-dark(#fdfdfd, #121524), transparent 70%);
     color: var(--ink);
     font: 500 1rem/1.5 "DM Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -51,7 +51,7 @@ body::before {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: radial-gradient(circle, light-dark(#43558128, #c2caff21) .85px, transparent 1px) center / 28px 28px;
+    background: radial-gradient(circle, light-dark(#40404024, #c2caff21) .85px, transparent 1px) center / 28px 28px;
     mask-image: radial-gradient(ellipse 42% 38%, transparent 36%, black);
 }
 
@@ -118,7 +118,7 @@ button, a {
     border: 1px solid var(--border);
     color: inherit;
     background: light-dark(#fffffff5, #1b1e2be8);
-    box-shadow: inset 0 1px 0 #ffffff08, 0 3px 6px light-dark(#22335a0e, #0001);
+    box-shadow: inset 0 1px 0 #ffffff08, 0 3px 6px light-dark(#2020200e, #0001);
     border-radius: 13px;
     cursor: pointer;
     transition: background .18s, border-color .18s, transform .18s;
@@ -128,7 +128,7 @@ button, a {
 
 button {
     background: light-dark(#ffffffeb, #121521ed);
-    color: light-dark(#303a51, #e2e4ef);
+    color: light-dark(#404040, #e2e4ef);
     padding: 0;
     width: 42px;
     height: 42px;
@@ -142,8 +142,8 @@ button {
 
 @media (hover: hover) {
     button:hover, a:hover {
-        background: light-dark(#f8faff, #262a3b);
-        border-color: light-dark(#20355b59, #ffffff60);
+        background: light-dark(#fafafa, #262a3b);
+        border-color: light-dark(#20202059, #ffffff60);
         transform: translateY(-2px);
     }
 
@@ -168,7 +168,7 @@ button:active, a:active {
     background: light-dark(#fff, #171b29);
     border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 12px 40px light-dark(#24335520, #0007);
+    box-shadow: 0 12px 40px light-dark(#20202020, #0007);
     pointer-events: auto;
     font-size: .9rem;
 }
@@ -198,8 +198,8 @@ dd {
 
 kbd {
     display: inline-block;
-    background: light-dark(#f2f5fc, #ffffff0f);
-    box-shadow: 0 1px light-dark(#24335542, #ffffff42);
+    background: light-dark(#f4f4f4, #ffffff0f);
+    box-shadow: 0 1px light-dark(#20202042, #ffffff42);
     border: 1px solid var(--border);
     border-radius: 5px;
     padding: 1px 7px;
@@ -231,7 +231,7 @@ main > * {
     width: clamp(72px, 11vh, 120px);
     height: auto;
     margin-bottom: clamp(20px, 3vh, 38px);
-    filter: drop-shadow(0 6px 12px light-dark(#3545761a, #0003));
+    filter: drop-shadow(0 6px 12px light-dark(#2020201a, #0003));
     animation: float 4s ease-in-out infinite;
 }
 

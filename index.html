@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
   <meta content="light dark" name="color-scheme">
-  <meta content="#eff3fa" media="(prefers-color-scheme: light)" name="theme-color">
+  <meta content="#e8e8e8" media="(prefers-color-scheme: light)" name="theme-color">
   <meta content="#090b13" media="(prefers-color-scheme: dark)" name="theme-color">
   <title>Clément Mouchet — Software Developer</title>
   <meta
@@ -18,7 +18,7 @@
   <meta content="Clément Mouchet" property="og:site_name">
   <meta content="Clément Mouchet — Software Developer" property="og:title">
   <meta
-    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play with the falling blocks."
+    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play a game."
     property="og:description">
   <meta content="https://clementmouchet.github.io/assets/images/social-preview.png" property="og:image">
   <meta content="image/png" property="og:image:type">
@@ -29,7 +29,7 @@
   <meta content="summary_large_image" name="twitter:card">
   <meta content="Clément Mouchet — Software Developer" name="twitter:title">
   <meta
-    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play with the falling blocks."
+    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play a game."
     name="twitter:description">
   <meta content="https://clementmouchet.github.io/assets/images/social-preview.png" name="twitter:image">
   <meta content="Clément Mouchet, software developer. A waving pixel minifigure surrounded by colorful falling blocks."
@@ -40,7 +40,7 @@
   <link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
   <link href="/site.webmanifest" rel="manifest">
   <link as="font" crossorigin href="assets/fonts/dm-sans.woff2" rel="preload" type="font/woff2">
-  <link href="src/style.css" rel="stylesheet">
+  <link href="src/style.css?v=2" rel="stylesheet">
   <script src="src/main.js" type="module"></script>
   <script type="application/ld+json">
     {
@@ -78,7 +78,7 @@
 <canvas aria-hidden="true"></canvas>
 <header>
   <svg aria-hidden="true" class="monogram" viewBox="0 0 19 7">
-    <use href="assets/icons/monogram.svg#monogram"/>
+    <use href="assets/icons/monogram.svg?v=2#monogram"/>
   </svg>
   <div hidden id="game">
     <span id="mode">Autoplay</span>
@@ -95,18 +95,50 @@
     </button>
   </div>
   <aside aria-label="Game controls" id="controls" popover>
-    <strong>Game controls</strong>
-    <dl>
-      <dt>Move</dt>
-      <dd><kbd>←</kbd> <kbd>→</kbd> or drag</dd>
-      <dt>Rotate</dt>
-      <dd><kbd>↑</kbd> or tap</dd>
-      <dt>Fall faster</dt>
-      <dd><kbd>↓</kbd></dd>
-      <dt>Drop</dt>
-      <dd><kbd>Space</kbd> or swipe down</dd>
-    </dl>
-    <p>Click a falling piece to take over. Autoplay resumes when you stop.</p>
+    <div hidden id="blocks">
+      <strong>Falling blocks</strong>
+      <dl>
+        <dt>Move</dt>
+        <dd><kbd>←</kbd> <kbd>→</kbd> or drag</dd>
+        <dt>Rotate</dt>
+        <dd><kbd>↑</kbd> or tap</dd>
+        <dt>Fall faster</dt>
+        <dd><kbd>↓</kbd></dd>
+        <dt>Drop</dt>
+        <dd><kbd>Space</kbd> or swipe down</dd>
+      </dl>
+      <p>Click a falling piece to take over. Autoplay resumes when you stop.</p>
+    </div>
+    <div hidden id="bricks">
+      <strong>Brick builder</strong>
+      <dl>
+        <dt>Move</dt>
+        <dd><kbd>←</kbd> <kbd>→</kbd> or drag</dd>
+        <dt>Place brick</dt>
+        <dd><kbd>Space</kbd> or tap</dd>
+      </dl>
+      <p>Tap to build or drag a brick and release to snap it into place. Autoplay resumes when you stop.</p>
+    </div>
+    <div hidden id="pong">
+      <strong>Paddle rally</strong>
+      <dl>
+        <dt>Move up</dt>
+        <dd><kbd>↑</kbd> or <kbd>W</kbd></dd>
+        <dt>Move down</dt>
+        <dd><kbd>↓</kbd> or <kbd>S</kbd></dd>
+      </dl>
+      <p>You control the left paddle. Tap or drag to move it. Autoplay resumes when you stop.</p>
+    </div>
+    <div hidden id="invaders">
+      <strong>Space invaders</strong>
+      <dl>
+        <dt>Steer</dt>
+        <dd><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></dd>
+        <dt>Fire</dt>
+        <dd><kbd>Space</kbd></dd>
+      </dl>
+      <p>Tap or drag to aim and fire. Hold to keep firing. Autoplay resumes when you stop.</p>
+    </div>
   </aside>
 </header>
 

@@ -1,46 +1,37 @@
-const colors = {
-  v: ['#b490ff', '#8256f3'],
-  m: ['#57e5ff', '#1ba6ea'],
-  b: ['#709bff', '#3d5bf2'],
-  a: ['#ffda67', '#ff9c32'],
-  p: ['#ff809b', '#f54975'],
-  g: ['#60f9cc', '#19bf99'],
+// Keep both a shadow and a highlight available for every tile face.
+export const gray = [
+  '#202020', '#404040', '#5c5c5c', '#787878', '#949494',
+  '#b0b0b0', '#cccccc', '#e8e8e8', '#ffffff',
+]
+export const tones = {v: 3, m: 6, b: 2, a: 7, p: 4, g: 5}
+
+// Each character is one pixel. Dots leave the background visible.
+export function pixelSprite(rows, ink) {
+  const image = document.createElement('canvas')
+  image.width = rows[0].length
+  image.height = rows.length
+  const ctx = image.getContext('2d')
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '.') continue
+      ctx.fillStyle = ink[row[x]]
+      ctx.fillRect(x, y, 1, 1)
+    }
+  })
+  return image
 }
 
-// Cache the tile and its glow so autoplay doesn't blur every tile every frame.
-function sprite([light, dark], pixels) {
-  const tile = document.createElement('canvas')
-  tile.width = tile.height = pixels
-  const c = tile.getContext('2d')
-  c.scale(tile.width / 40, tile.height / 40)
-
-  const fill = c.createLinearGradient(8, 0, 30, 40)
-  fill.addColorStop(0, light)
-  fill.addColorStop(1, dark)
-  c.beginPath()
-  c.roundRect(1, 1, 38, 38, 5)
-  c.fillStyle = fill
-  c.fill()
-  c.clip()
-  c.fillStyle = '#07052531'
-  c.fillRect(1, 35, 38, 4)
-  c.fillStyle = '#ffffff52'
-  c.fillRect(1, 1, 38, 2)
-  c.lineWidth = 2
-  c.strokeStyle = '#ffffff28'
-  c.stroke()
-  const glow = document.createElement('canvas')
-  const n = tile.width
-  glow.width = glow.height = n * 3
-  const g = glow.getContext('2d')
-  g.shadowColor = dark + '48'
-  g.shadowBlur = n * .52
-  g.drawImage(tile, n, n)
-  return {tile, glow}
+// Bricks, tiles and paddles share the same bevel. A custom outline also
+// replaces the bottom shadow to make a selected piece stand out.
+export function shadedSprite(rows, tone, outline) {
+  return pixelSprite(rows, {
+    '#': outline ?? gray[1], '*': gray[8], '+': gray[tone + 1],
+    '=': gray[tone], '-': outline ?? gray[tone - 1],
+  })
 }
 
-// Each layout has its own grid, tile cache and measured foreground.
-export function createRenderer(canvas, elements) {
+// Games draw and receive pointer coordinates in CSS pixels.
+export function createView(canvas, elements) {
   const ctx = canvas.getContext('2d')
   const width = Math.max(1, canvas.clientWidth)
   const height = Math.max(1, canvas.clientHeight)
@@ -48,56 +39,23 @@ export function createRenderer(canvas, elements) {
   canvas.width = width * ratio
   canvas.height = height * ratio
   ctx.scale(ratio, ratio)
-  const targetSize = Math.max(12, Math.min(height / 20, Math.max(30, width / 36)))
-  const cols = Math.max(18, Math.round(width / targetSize))
-  const size = width / cols
-  const rows = Math.ceil(height / size)
-  const offset = height - size * rows
+  ctx.imageSmoothingEnabled = false
 
-  const foreground = Array.from(elements, element => element.getBoundingClientRect())
-  const sprites = {}
-  const pixels = Math.max(1, Math.round(size * ratio))
-  for (const [key, pair] of Object.entries(colors)) sprites[key] = sprite(pair, pixels)
+  let foreground
+  function measure() {
+    foreground = Array.from(elements, element => element.getBoundingClientRect())
+  }
+  measure()
 
-  // Fade an entire piece together as it passes behind text or a control.
-  function visibility({x, y, cells}) {
-    const left = size * x
-    const top = offset + size * y
-    const right = left + size * Math.max(...cells.map(([dx]) => dx + 1))
-    const bottom = top + size * Math.max(...cells.map(([, dy]) => dy + 1))
-    if (bottom < 0) return 0
+  // Fade a whole object as it passes behind profile text or a control.
+  function visibility(x, y, w, h, padding = 40) {
+    if (y + h < 0) return 0
     let gap = Infinity
     for (const rect of foreground) {
-      gap = Math.min(gap, Math.max(left - rect.right, rect.left - right, top - rect.bottom, rect.top - bottom))
+      gap = Math.min(gap, Math.max(x - rect.right, rect.left - x - w, y - rect.bottom, rect.top - y - h))
     }
-    return Math.max(.035, Math.min(1, (gap / size + .3) / 1.65))
+    return Math.max(.035, Math.min(1, (gap / padding + .3) / 1.65))
   }
 
-  function drawPiece(piece, active, darkMode) {
-    const {x, y, cells, color} = piece
-    ctx.globalAlpha = Math.max(visibility(piece), active ? .32 : 0)
-
-    for (const [dx, dy] of cells) {
-      const left = size * (x + dx)
-      const top = offset + size * (y + dy)
-      ctx.drawImage(sprites[color].glow, left - size, top - size, size * 3, size * 3)
-      if (!active) continue
-      ctx.strokeStyle = darkMode ? '#fff' : '#131827'
-      ctx.lineWidth = 2
-      ctx.beginPath()
-      ctx.roundRect(left + 2, top + 2, size - 4, size - 4, size / 10)
-      ctx.stroke()
-    }
-  }
-
-  function draw(field, darkMode) {
-    ctx.clearRect(0, 0, width, height)
-    ctx.globalAlpha = .84
-    field.board.forEach((row, y) => row.forEach((color, x) => {
-      if (color) ctx.drawImage(sprites[color].tile, x * size, offset + y * size, size, size)
-    }))
-    for (const piece of field.pieces) drawPiece(piece, piece === field.active, darkMode)
-  }
-
-  return {cols, rows, size, offset, visibility, draw}
+  return {ctx, width, height, ratio, measure, visibility}
 }
