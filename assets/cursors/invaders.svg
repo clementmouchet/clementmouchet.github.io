@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Space shooter targeting reticle</title>
+
+  <g id="reticle" fill="#202020" stroke="#fff" stroke-width="2" paint-order="stroke fill">
+    <g id="corners">
+      <polygon points="5,5 12,5 12,7 7,7 7,12 5,12"/>
+      <polygon points="27,5 20,5 20,7 25,7 25,12 27,12"/>
+      <polygon points="5,27 12,27 12,25 7,25 7,20 5,20"/>
+      <polygon points="27,27 20,27 20,25 25,25 25,20 27,20"/>
+    </g>
+
+    <g id="crosshairs">
+      <rect x="15" y="2" width="2" height="9"/>
+      <rect x="15" y="21" width="2" height="9"/>
+      <rect x="2" y="15" width="9" height="2"/>
+      <rect x="21" y="15" width="9" height="2"/>
+    </g>
+
+    <rect id="center-dot" x="15" y="15" width="2" height="2"/>
+  </g>
+</svg>

@@ -25,3 +25,19 @@ test('each preview loads the requested game module', async () => {
     assert.equal(await themes[theme](), await import(`../src/game/${name}.js`))
   }
 })
+
+test('each game cursor has a hotspot inside its SVG', () => {
+  const css = readFileSync('src/style.css', 'utf8')
+  const rules = [...css.matchAll(/canvas\[\s*data-theme\s*=\s*["']?(\w+)["']?\s*\][^{]*\{([^}]*)\}/g)]
+  for (const name of Object.keys(themes)) {
+    const rule = rules.find(([, theme]) => theme === name)?.[2]
+    const cursor = rule?.match(/cursor\s*:\s*url\(\s*["']?([^"')\s]+)["']?\s*\)\s+(\d+)\s+(\d+)\s*,/)
+    assert.ok(cursor, `Missing cursor or hotspot for ${name}`)
+    const [, path, x, y] = cursor
+    assert.equal(path, `../assets/cursors/${name}.svg`)
+    const svg = readFileSync('src/' + path, 'utf8').match(/<svg\b[^>]*>/)?.[0]
+    const width = Number(svg?.match(/\swidth\s*=\s*["'](\d+)(?:px)?["']/)?.[1])
+    const height = Number(svg?.match(/\sheight\s*=\s*["'](\d+)(?:px)?["']/)?.[1])
+    assert.ok(x < width && y < height, `Invalid size or hotspot for ${name}`)
+  }
+})

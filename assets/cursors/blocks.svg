@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Falling blocks pointer</title>
+
+  <g id="outlines" fill="#202020" stroke="#fff" stroke-width="2" paint-order="stroke fill">
+    <polygon id="arrow-outline"
+             points="2,2 5,2 5,4 7,4 7,6 9,6 9,8 11,8
+                     11,10 13,10 13,12 15,12 15,14 17,14 17,16
+                     11,16 11,18 9,18 9,20 7,20 7,22 5,22 5,24 2,24"/>
+    <polygon id="blocks-outline" points="11,16 30,16 30,23 24,23 24,29 17,29 17,23 11,23"/>
+  </g>
+
+  <polygon id="arrow" fill="#fff"
+           points="4,5 5,5 5,6 7,6 7,8 9,8 9,10 11,10 11,12 13,12 13,14
+                   9,14 9,16 7,16 7,18 5,18 5,20 4,20"/>
+
+  <g id="tile-shadows" fill="#787878">
+    <rect x="12" y="17" width="5" height="5"/>
+    <rect x="18" y="17" width="5" height="5"/>
+    <rect x="24" y="17" width="5" height="5"/>
+    <rect x="18" y="23" width="5" height="5"/>
+  </g>
+  <g id="tile-faces" fill="#e8e8e8">
+    <rect x="12" y="17" width="4" height="4"/>
+    <rect x="18" y="17" width="4" height="4"/>
+    <rect x="24" y="17" width="4" height="4"/>
+    <rect x="18" y="23" width="4" height="4"/>
+  </g>
+</svg>

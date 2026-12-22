@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Brick builder pointer</title>
+
+  <g id="outlines" fill="#202020" stroke="#fff" stroke-width="2" paint-order="stroke fill">
+    <polygon id="arrow-outline"
+             points="2,2 5,2 5,4 7,4 7,6 9,6 9,8 11,8
+                     11,10 13,10 13,12 15,12 15,14 17,14 17,16
+                     11,16 11,18 9,18 9,20 7,20 7,22 5,22 5,24 2,24"/>
+    <polygon id="brick-outline"
+             points="10,19 12,19 12,16 18,16 18,19 22,19 22,16 28,16 28,19 30,19 30,30 10,30"/>
+  </g>
+
+  <polygon id="arrow" fill="#fff"
+           points="4,5 5,5 5,6 7,6 7,8 9,8 9,10 11,10 11,12 13,12 13,14
+                   9,14 9,16 7,16 7,18 5,18 5,20 4,20"/>
+
+  <g id="studs" fill="#ccc">
+    <rect x="13" y="17" width="4" height="2"/>
+    <rect x="23" y="17" width="4" height="2"/>
+  </g>
+  <g id="brick">
+    <rect id="shadow" x="11" y="20" width="18" height="9" fill="#787878"/>
+    <rect id="face" x="11" y="20" width="16" height="7" fill="#ccc"/>
+    <polygon id="highlight" points="11,20 28,20 28,21 13,21 13,23 11,23" fill="#fff"/>
+  </g>
+</svg>

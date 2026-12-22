@@ -41,8 +41,24 @@ canvas {
     touch-action: pinch-zoom;
 }
 
-canvas:active {
-    cursor: grabbing
+canvas[data-theme="blocks"] {
+    cursor: url("../assets/cursors/blocks.svg") 2 2, grab
+}
+
+canvas[data-theme="bricks"] {
+    cursor: url("../assets/cursors/bricks.svg") 2 2, grab
+}
+
+canvas[data-theme="pong"] {
+    cursor: url("../assets/cursors/pong.svg") 6 16, ns-resize
+}
+
+canvas[data-theme="invaders"] {
+    cursor: url("../assets/cursors/invaders.svg") 16 16, crosshair
+}
+
+.paused canvas {
+    cursor: auto
 }
 
 body::before {

@@ -100,6 +100,7 @@ darkMode.addEventListener('change', draw)
 window.addEventListener('resize', resize)
 document.fonts.ready.then(resize)
 controls.querySelector('#' + theme).hidden = false
+canvas.dataset.theme = theme
 game.hidden = false
 resize()
 setPaused(paused)
