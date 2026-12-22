@@ -71,10 +71,13 @@ test('the stylesheet loads the same font that the page preloads', () => {
   assert.equal(new URL(font, stylesheet).href, preload.href)
 })
 
-test('external SVG icons retain the IDs referenced by the page', () => {
+test('external SVG icons have matching IDs and no nested mask references', () => {
   for (const { href } of tags('use')) {
     const [file, id] = href.split('#')
-    const [root] = tags('svg', localFile(file).toString())
+    const svg = localFile(file).toString()
+    const [root] = tags('svg', svg)
     assert.ok(id && root?.id === id, `Missing root ID in ${href}`)
+    // Safari can lose local mask references when loading an icon through external <use>.
+    assert.doesNotMatch(svg, /\bmask\s*=\s*["']url\(#/, `Nested mask in ${href}`)
   }
 })
