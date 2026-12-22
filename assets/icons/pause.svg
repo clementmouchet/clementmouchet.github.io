@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pause" viewBox="0 0 20 20" fill="currentColor">
+  <title>Pause</title>
+  <rect id="left-bar" x="4" y="3" width="4" height="14"/>
+  <rect id="right-bar" x="12" y="3" width="4" height="14"/>
+</svg>

@@ -1,184 +1,148 @@
----
-layout: cover
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+  <meta content="light dark" name="color-scheme">
+  <meta content="#eff3fa" media="(prefers-color-scheme: light)" name="theme-color">
+  <meta content="#090b13" media="(prefers-color-scheme: dark)" name="theme-color">
+  <title>Clément Mouchet — Software Developer</title>
+  <meta
+    content="I'm Clément Mouchet, a software developer. I like building things. Explore my work on GitHub, connect on LinkedIn or send me an email."
+    name="description">
+  <meta content="max-image-preview:large" name="robots">
+  <link href="https://clementmouchet.github.io/" rel="canonical">
 
-      <div class="row content">
-        <div class="col-sm-6">
-          <section>
-            <h2 class="category">Who am I?</h2>
-            <p>I'm an Open Source developer interested in</p>
-            <h2 class="category">
-              <small>
-                #People, #Digital, #OpenKnowledge, #OpenSource, #OpenData,
-                #Sustainable Development
-              </small>
-            </h2>
-            <p>
-              I design and build serious solutions and fun things.
-            </p>
-          </section>
-          <br>
-          <section>
-            <h2 class="category">Latest Posts</h2>
-            <ul class="post-list">
-              {% for post in paginator.posts %}
-                <li>
-                  <span class="post-meta">{{ post.date | date: "%-d %B %Y" }}</span>
-                  <h2>
-                    <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-                  </h2>
-                  {% if post.intro %}<p class="text-muted">{{ post.intro }}</p>{% endif %}
-                </li>
-              {% endfor %}
-            </ul>
-          </section>
-          <hr>
-          <br>
-          <nav class="nav">
-            <ul class="nav">
-              <li>
-                <a href="https://twitter.com/c_mouchet"
-                    target="_blank"
-                    title="Find me on Twitter @c_mouchet"
-                    data-toggle="tooltip"
-                    data-placement="bottom">
-                  <span class="octicon octicon-comment-discussion"></span>
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a href="http://www.feedly.com/home#subscription/feed/{{ "/feed.xml" | prepend: site.url }}"
-                    target="_blank"
-                    title="News delivered to your feedly"
-                    data-toggle="tooltip"
-                    data-placement="bottom"
-                    data-feedid="feed/{{ "/feed.xml" | prepend: site.url }}"
-                    data-uri="subscription/feed/{{ "/feed.xml" | prepend: site.url }}">
-                  <span class="octicon octicon-cloud-upload"></span>
-                  Feedly
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/clementmouchet"
-                    target="_blank"
-                    title="Open Source Contributions"
-                    data-toggle="tooltip"
-                    data-placement="bottom">
-                  <span class="octicon octicon-mark-github"></span>
-                  Github
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/clementmouchet"
-                    target="_blank"
-                    title="Online CV & References"
-                    data-toggle="tooltip"
-                    data-placement="bottom">
-                  <span class="octicon octicon-mortar-board"></span>
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="{{ "/feed.xml" | prepend: site.url }}"
-                    target="_blank"
-                    title="Subscripte to the RSS feed"
-                    data-toggle="tooltip"
-                    data-placement="bottom">
-                  <span class="octicon octicon-rss"></span>
-                  RSS feed
-                </a>
-              </li>
-              <li>
-                <a href="mailto:clement.mouchet@gmail.com"
-                    target="_blank"
-                    title="Send me an email"
-                    data-toggle="tooltip"
-                    data-placement="bottom">
-                  <span class="octicon octicon-mail"></span>
-                  Get in touch
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <div class="col-sm-5 col-sm-offset-1">
-          <h2 class="category">Web Design</h2>
-          <ul class="nav">
-            <li class="project scroll">
-              <div class="project-wrapper">
-                <div class="project-title">
-                  <h4>Undoo.be</h4>
-                  <p>Physiotherapist Practice website</p>
-                </div>
-                <div class="project-detail">
-                  <a href="http://undoo.be" target="_blank">
-                    Physiotherapist Practice Website, using Graphics by Anais Moïsy
-                  </a>
-                </div>
-              </div>
-            </li>
-            <li class="project scroll">
-              <div class="project-wrapper">
-                <div class="project-title">
-                  <h4>GosiaWalton.co.uk</h4>
-                  <p>Artist Website</p>
-                </div>
-                <div class="project-detail">
-                  <a href="http://gosiawalton.co.uk" target="_blank">
-                    Designed the website to showcase some of the artist work of art and world.
-                  </a>
-                </div>
-              </div>
-            </li>
-            <li class="project scroll">
-              <div class="project-wrapper">
-                <div class="project-title">
-                  <h4>SAAD</h4>
-                  <p>Project website</p>
-                </div>
-                <div class="project-detail">
-                  <a href="http://www.saadproject.uk" target="_blank">
-                    Collaborated with Anais Moïsy and PhD Hadi Mehrpouya to design the website of the SAAD project.
-                  </a>
-                </div>
-              </div>
-            </li>
-          </ul>
+  <meta content="website" property="og:type">
+  <meta content="https://clementmouchet.github.io/" property="og:url">
+  <meta content="Clément Mouchet" property="og:site_name">
+  <meta content="Clément Mouchet — Software Developer" property="og:title">
+  <meta
+    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play with the falling blocks."
+    property="og:description">
+  <meta content="https://clementmouchet.github.io/assets/images/social-preview.png" property="og:image">
+  <meta content="image/png" property="og:image:type">
+  <meta content="1200" property="og:image:width">
+  <meta content="630" property="og:image:height">
+  <meta content="Clément Mouchet, software developer. A waving pixel minifigure surrounded by colorful falling blocks."
+        property="og:image:alt">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="Clément Mouchet — Software Developer" name="twitter:title">
+  <meta
+    content="I like building things. Find me on LinkedIn or GitHub, send me an email, or play with the falling blocks."
+    name="twitter:description">
+  <meta content="https://clementmouchet.github.io/assets/images/social-preview.png" name="twitter:image">
+  <meta content="Clément Mouchet, software developer. A waving pixel minifigure surrounded by colorful falling blocks."
+        name="twitter:image:alt">
 
-          <h2 class="category">Open-Source & Contributions</h2>
-          <ul class="nav">
-            <li class="project scroll">
-              <div class="project-wrapper">
-                <div class="project-title">
-                  <h4>Contributions</h4>
-                  <p>Bits & Pieces</p>
-                </div>
-                <div class="project-detail">
-                  <a class="ckickable"
-                      href="https://github.com/clementmouchet?tab=repositories"
-                      target="_blank">
-                    Contributing to the CKAN project<br>
-                    Outcomes of hackathons, simple data transformation tools,
-                    data, forks of all kinds
-                  </a>
-                </div>
-              </div>
-            </li>
-            <li class="project scroll">
-              <div class="project-wrapper">
-                <div class="project-title">
-                  <h4>Publications & Awards</h4>
-                  <p></p>
-                </div>
-                <div class="project-detail">
-                  <a href="/publications_and_awards" class="clickable">
-                    Techniques for Auditing the ICT carbon footprint of an organisation...<br>
-                    Road Safety Hackathon Winner...<br>
-                    The METERology award for innovation in Green ICT...<br>
-                  </a>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
+  <link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48">
+  <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml">
+  <link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+  <link href="/site.webmanifest" rel="manifest">
+  <link as="font" crossorigin href="assets/fonts/dm-sans.woff2" rel="preload" type="font/woff2">
+  <link href="src/style.css" rel="stylesheet">
+  <script src="src/main.js" type="module"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://clementmouchet.github.io/#website",
+          "url": "https://clementmouchet.github.io/",
+          "name": "Clément Mouchet"
+        },
+        {
+          "@type": "ProfilePage",
+          "url": "https://clementmouchet.github.io/",
+          "name": "Clément Mouchet — Software Developer",
+          "isPartOf": {
+            "@id": "https://clementmouchet.github.io/#website"
+          },
+          "mainEntity": {
+            "@type": "Person",
+            "name": "Clément Mouchet",
+            "jobTitle": "Software Developer",
+            "url": "https://clementmouchet.github.io/",
+            "sameAs": [
+              "https://www.linkedin.com/in/clementmouchet",
+              "https://github.com/clementmouchet"
+            ]
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>
+  <svg aria-hidden="true" class="monogram" viewBox="0 0 19 7">
+    <use href="assets/icons/monogram.svg#monogram"/>
+  </svg>
+  <div hidden id="game">
+    <span id="mode">Autoplay</span>
+    <button aria-label="Pause game" id="pause" title="Pause game">
+      <svg aria-hidden="true" height="18" viewBox="0 0 20 20" width="18">
+        <use href="assets/icons/pause.svg#pause" id="bars"/>
+        <use href="assets/icons/play.svg#play" id="play"/>
+      </svg>
+    </button>
+    <button aria-label="Game controls" id="help" popovertarget="controls" title="Game controls">
+      <svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
+        <use href="assets/icons/keyboard.svg#keyboard"/>
+      </svg>
+    </button>
+  </div>
+  <aside aria-label="Game controls" id="controls" popover>
+    <strong>Game controls</strong>
+    <dl>
+      <dt>Move</dt>
+      <dd><kbd>←</kbd> <kbd>→</kbd> or drag</dd>
+      <dt>Rotate</dt>
+      <dd><kbd>↑</kbd> or tap</dd>
+      <dt>Fall faster</dt>
+      <dd><kbd>↓</kbd></dd>
+      <dt>Drop</dt>
+      <dd><kbd>Space</kbd> or swipe down</dd>
+    </dl>
+    <p>Click a falling piece to take over. Autoplay resumes when you stop.</p>
+  </aside>
+</header>
+
+<main>
+  <img alt="" class="mascot" height="108" src="assets/images/minifigure.svg" width="96">
+  <h1>Clément Mouchet</h1>
+  <p>Software developer. <span>I like building things.</span></p>
+  <nav aria-label="Contact">
+    <a href="https://www.linkedin.com/in/clementmouchet" rel="me noopener" target="_blank">
+      <svg aria-hidden="true">
+        <use href="assets/icons/linkedin.svg#linkedin"/>
+      </svg>
+      LinkedIn
+      <svg aria-hidden="true" class="arrow">
+        <use href="assets/icons/arrow.svg#arrow"/>
+      </svg>
+    </a>
+    <a href="https://github.com/clementmouchet" rel="me noopener" target="_blank">
+      <svg aria-hidden="true">
+        <use href="assets/icons/github.svg#github"/>
+      </svg>
+      GitHub
+      <svg aria-hidden="true" class="arrow">
+        <use href="assets/icons/arrow.svg#arrow"/>
+      </svg>
+    </a>
+    <a href="mailto:hello@clementmouchet.com">
+      <svg aria-hidden="true">
+        <use href="assets/icons/email.svg#email"/>
+      </svg>
+      Email
+      <svg aria-hidden="true" class="arrow">
+        <use href="assets/icons/arrow.svg#arrow"/>
+      </svg>
+    </a>
+  </nav>
+</main>
+</body>
+</html>

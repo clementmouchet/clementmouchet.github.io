@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="linkedin" viewBox="0 0 24 24">
+  <mask id="letter-cutouts">
+    <rect width="24" height="24" fill="white"/>
+    <g id="letter-i" fill="black">
+      <circle cx="6.55" cy="5.8" r="1.8"/>
+      <rect x="5" y="9" width="3.1" height="10"/>
+    </g>
+    <path id="letter-n" fill="black" d="
+      M 10.1,9 V 19 H 13.2 V 14.05
+      C 13.2,12.75 13.45,11.48 15.09,11.48
+      C 16.71,11.48 16.72,12.97 16.72,14.13
+      V 19 H 19.82 V 13.5
+      C 19.82,10.8 19.24,8.73 16.1,8.73
+      C 14.6,8.73 13.59,9.56 13.14,10.35
+      V 9 Z"/>
+  </mask>
+  <rect id="background" x="1.5" y="1.5" width="21" height="21" rx="2"
+        fill="currentColor" mask="url(#letter-cutouts)"/>
+</svg>

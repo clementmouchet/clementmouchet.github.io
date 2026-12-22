@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="email" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+  <rect id="envelope" x="1.8" y="4.3" width="20.4" height="15.4" rx="3"/>
+  <path id="flap" d="M 2.5,6 L 10.8,12.2 A 2,2 0 0 0 13.2,12.2 L 21.5,6"/>
+</svg>

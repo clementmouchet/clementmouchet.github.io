@@ -1,0 +1,427 @@
+@font-face {
+    font-family: "DM Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/dm-sans.woff2") format("woff2");
+}
+
+:root {
+    color-scheme: light dark;
+    --mint: light-dark(#008469, #5cf4c6);
+    --ink: light-dark(#131827, #f8f9ff);
+    --secondary: light-dark(#525d74, #bac0d2);
+    --muted: light-dark(#66718a, #989fb4);
+    --border: light-dark(#24335525, #ffffff27);
+    --edge: clamp(18px, 3.2vw, 60px);
+    --top: max(env(safe-area-inset-top), clamp(18px, 4vh, 44px));
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 82px 0 max(82px, 8vh);
+    background: light-dark(#eff3fa, #090b13) radial-gradient(ellipse at 50% 42%, light-dark(#fff, #121524), transparent 70%);
+    color: var(--ink);
+    font: 500 1rem/1.5 "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pinch-zoom;
+}
+
+canvas:active {
+    cursor: grabbing
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle, light-dark(#43558128, #c2caff21) .85px, transparent 1px) center / 28px 28px;
+    mask-image: radial-gradient(ellipse 42% 38%, transparent 36%, black);
+}
+
+/* Monogram and game status */
+header {
+    position: absolute;
+    top: var(--top);
+    left: max(env(safe-area-inset-left), var(--edge));
+    right: max(env(safe-area-inset-right), var(--edge));
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.monogram {
+    width: clamp(48px, 4.1vw, 68px)
+}
+
+#game:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#mode {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    gap: 10px;
+}
+
+#mode::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 12px light-dark(#00b69455, #42ffcdab);
+}
+
+#play, .paused #bars {
+    display: none
+}
+
+.paused #play {
+    display: block
+}
+
+.paused #mode::before {
+    background: var(--muted);
+    box-shadow: none
+}
+
+/* Shared controls and interaction states */
+button, a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    border: 1px solid var(--border);
+    color: inherit;
+    background: light-dark(#fffffff5, #1b1e2be8);
+    box-shadow: inset 0 1px 0 #ffffff08, 0 3px 6px light-dark(#22335a0e, #0001);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .18s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button {
+    background: light-dark(#ffffffeb, #121521ed);
+    color: light-dark(#303a51, #e2e4ef);
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 4px
+}
+
+@media (hover: hover) {
+    button:hover, a:hover {
+        background: light-dark(#f8faff, #262a3b);
+        border-color: light-dark(#20355b59, #ffffff60);
+        transform: translateY(-2px);
+    }
+
+    a:hover .arrow {
+        transform: translate(2px, -2px);
+        color: var(--mint)
+    }
+}
+
+button:active, a:active {
+    transform: scale(.97)
+}
+
+/* Game instructions */
+#controls {
+    margin: 0;
+    inset: calc(var(--top) + 56px) max(env(safe-area-inset-right), var(--edge)) auto auto;
+    max-height: calc(100dvh - var(--top) - 72px);
+    width: min(320px, 100% - 2 * var(--edge));
+    padding: 22px;
+    color: inherit;
+    background: light-dark(#fff, #171b29);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px light-dark(#24335520, #0007);
+    pointer-events: auto;
+    font-size: .9rem;
+}
+
+@supports not selector(:popover-open) {
+    #controls, #help {
+        display: none
+    }
+}
+
+#controls strong {
+    font-size: 1.1rem
+}
+
+dl {
+    margin: 16px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px 4px;
+}
+
+dd {
+    text-align: right;
+    margin: 0
+}
+
+kbd {
+    display: inline-block;
+    background: light-dark(#f2f5fc, #ffffff0f);
+    box-shadow: 0 1px light-dark(#24335542, #ffffff42);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 7px;
+    font: inherit;
+}
+
+aside p {
+    color: var(--secondary);
+    margin: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 14px
+}
+
+/* Profile and contact links */
+main {
+    position: relative;
+    text-align: center;
+    pointer-events: none;
+    padding-bottom: 7vh;
+}
+
+main > * {
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.mascot {
+    display: block;
+    width: clamp(72px, 11vh, 120px);
+    height: auto;
+    margin-bottom: clamp(20px, 3vh, 38px);
+    filter: drop-shadow(0 6px 12px light-dark(#3545761a, #0003));
+    animation: float 4s ease-in-out infinite;
+}
+
+.paused .mascot {
+    animation-play-state: paused
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-6%)
+    }
+}
+
+h1 {
+    margin-block: 0;
+    line-height: 1.04;
+    letter-spacing: -.065em;
+    font-weight: 740;
+    font-size: clamp(2.5rem, min(6.8vw, 12vh), 8.5rem);
+}
+
+main p {
+    margin-block: clamp(12px, 2vh, 22px) 0;
+    text-wrap: balance;
+    color: var(--secondary);
+    line-height: 1.4;
+    font-size: clamp(1.125rem, 1.65vw, 1.75rem);
+    font-weight: 430;
+    letter-spacing: -.018em;
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: clamp(28px, 4.7vh, 54px);
+}
+
+a {
+    padding: 0 20px;
+    gap: 11px;
+    font-size: 1.05rem;
+    font-weight: 570;
+    height: 56px;
+    letter-spacing: -.012em;
+    text-decoration: none;
+}
+
+a svg {
+    width: 21px;
+    height: 21px
+}
+
+.arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: 5px;
+    color: var(--muted);
+    transition: transform .18s, color .18s;
+}
+
+/* Small screens and reduced motion */
+@media (max-width: 760px) {
+    h1 {
+        font-size: 8.6vw
+    }
+
+    main p {
+        font-size: clamp(1rem, 3.5vw, 1.15rem)
+    }
+
+    nav {
+        gap: 9px
+    }
+
+    a {
+        font-size: .95rem;
+        padding: 0 15px;
+        gap: 8px;
+        height: 50px
+    }
+
+    .arrow {
+        display: none
+    }
+
+    #mode {
+        font-size: .8rem;
+        margin-right: 5px
+    }
+
+    #game:not([hidden]) {
+        gap: 7px
+    }
+
+    .mascot {
+        width: 80px
+    }
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+    h1 {
+        font-size: 14.5vw;
+        max-width: 6em;
+        line-height: .96
+    }
+
+    main p {
+        font-size: clamp(1rem, 4.4vw, 1.25rem);
+        margin-top: 20px
+    }
+
+    nav {
+        gap: 2vw;
+        margin-top: 30px
+    }
+
+    a {
+        height: 48px;
+        font-size: clamp(.8rem, 3.7vw, 1rem);
+        padding: 0 3vw;
+        gap: 1.8vw;
+        border-radius: 11px
+    }
+
+    a svg {
+        width: 4.6vw;
+        height: 4.6vw
+    }
+
+    .mascot {
+        margin-bottom: 18px;
+        width: clamp(60px, 9.5vh, 84px)
+    }
+
+    main {
+        padding-bottom: 4vh
+    }
+}
+
+@media (max-height: 560px) {
+    :root {
+        --top: max(10px, env(safe-area-inset-top))
+    }
+
+    body {
+        padding: 56px 0
+    }
+
+    main {
+        padding: 0
+    }
+
+    .mascot {
+        width: 48px;
+        margin-bottom: 12px
+    }
+
+    h1 {
+        font-size: min(9vw, 12vh)
+    }
+
+    main p {
+        font-size: 1rem;
+        margin-top: 8px
+    }
+
+    nav {
+        margin-top: 18px;
+        gap: 9px
+    }
+
+    a {
+        height: 42px;
+        font-size: .9rem;
+        padding: 0 12px;
+        gap: 8px
+    }
+
+    .arrow {
+        display: none
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot {
+        animation: none
+    }
+
+    * {
+        transition: none !important
+    }
+}
