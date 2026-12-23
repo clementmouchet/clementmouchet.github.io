@@ -27,4 +27,3 @@ when changing the name, tagline, or artwork.
 ## License
 
 The site code is licensed under the [MIT License](LICENSE).
-DM Sans is distributed under the [SIL Open Font License](assets/fonts/OFL.txt).

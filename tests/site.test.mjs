@@ -14,8 +14,8 @@ function tags(name, markup = html) {
 }
 
 const links = tags('link')
-function link(rel, as) {
-  const match = links.find(tag => tag.rel === rel && (!as || tag.as === as))
+function link(rel) {
+  const match = links.find(tag => tag.rel === rel)
   assert.ok(match?.href, `Missing ${rel} link`)
   return match.href
 }
@@ -64,11 +64,11 @@ test('site assets exist and manifest icons have their advertised sizes', () => {
   for (const icon of manifest.icons) assert.equal(pngSize(icon.src), icon.sizes)
 })
 
-test('the stylesheet loads the same font that the page preloads', () => {
-  const stylesheet = new URL(link('stylesheet'), canonical)
-  const preload = new URL(link('preload', 'font'), canonical)
-  const font = localFile(stylesheet).toString().match(/src:\s*url\(\s*["']?([^"')\s]+)/)[1]
-  assert.equal(new URL(font, stylesheet).href, preload.href)
+test('the site uses system fonts without downloading a web font', () => {
+  const css = localFile(link('stylesheet')).toString()
+  assert.match(css, /\bsystem-ui\s*,[^;]*\bsans-serif\b/)
+  assert.doesNotMatch(css, /@font-face/i)
+  assert.ok(!links.some(tag => tag.rel === 'preload' && tag.as === 'font'))
 })
 
 test('external SVG icons have matching IDs and no nested mask references', () => {

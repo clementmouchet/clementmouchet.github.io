@@ -98,7 +98,6 @@ pause.addEventListener('click', () => setPaused(!paused))
 motion.addEventListener('change', () => setPaused(motion.matches))
 darkMode.addEventListener('change', draw)
 window.addEventListener('resize', resize)
-document.fonts.ready.then(resize)
 controls.querySelector('#' + theme).hidden = false
 canvas.dataset.theme = theme
 game.hidden = false
