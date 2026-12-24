@@ -1,20 +1,44 @@
 import {createView} from './game/renderer.js'
-import {chooseTheme, themes} from './game/themes.js'
+
+// Relative imports don't inherit the entry script's cache version.
+const version = new URL(import.meta.url).search
+const {chooseTheme, shuffleTheme, themes} = await import('./game/themes.js' + version)
 
 const canvas = document.querySelector('canvas')
 const game = document.querySelector('#game')
 const mode = document.querySelector('#mode')
 const pause = document.querySelector('#pause')
+const picker = document.querySelector('#games')
+const choices = document.querySelector('#choices')
 const controls = document.querySelector('#controls')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const darkMode = matchMedia('(prefers-color-scheme: dark)')
 const foreground = document.querySelectorAll('.monogram, #game, .mascot, h1, main p, nav')
-const theme = chooseTheme(new URLSearchParams(location.search).get('theme'))
-const {default: createGame} = await themes[theme]()
+const names = Object.keys(themes)
 
-let view, scene
+let view, scene, createGame, pending
 let paused = motion.matches
 let frame, lastTime, pointerId
+
+async function selectGame(name) {
+  // A later choice wins even if an earlier module takes longer to arrive.
+  const load = themes[name]()
+  pending = load
+  const {default: create} = await load
+  if (pending !== load || canvas.dataset.theme === name) return
+
+  if (scene) cancelInput()
+  canvas.dataset.theme = name
+  names.forEach((id, index) => {
+    controls.querySelector('#' + id).hidden = id !== name
+    choices.children[index].setAttribute('aria-pressed', id === name)
+  })
+  game.hidden = false
+  view ??= createView(canvas, foreground)
+  createGame = create
+  scene = createGame(view)
+  draw()
+}
 
 function cancelInput() {
   pointerId = null
@@ -63,19 +87,35 @@ function setPaused(value) {
   }
 }
 
-function controlsOpen() {
-  return 'popover' in controls && controls.matches(':popover-open')
+function popoverOpen() {
+  return 'popover' in controls && (controls.matches(':popover-open') || picker.matches(':popover-open'))
 }
 
+names.forEach((name, index) => {
+  const button = document.createElement('button')
+  button.value = name
+  button.textContent = index + 1
+  button.setAttribute('aria-label', 'Game ' + (index + 1))
+  choices.append(button)
+})
+picker.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  picker.hidePopover()
+  selectGame(button.value || shuffleTheme(canvas.dataset.theme))
+})
+
+await selectGame(chooseTheme(new URLSearchParams(location.search).get('theme')))
+
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || paused || controlsOpen()) return
+  if (event.altKey || event.ctrlKey || event.metaKey || paused || popoverOpen()) return
   if (event.key === ' ' && !scene.active && event.target.closest('button, a')) return
   if (scene.key(event.key, true)) event.preventDefault()
 })
 document.addEventListener('keyup', event => scene.key(event.key, false))
 
 canvas.addEventListener('pointerdown', event => {
-  if (paused || !event.isPrimary || event.button !== 0 || controlsOpen()) return
+  if (paused || !event.isPrimary || event.button !== 0 || popoverOpen()) return
   pointerId = event.pointerId
   canvas.setPointerCapture(pointerId)
   scene.pointer('down', event.clientX, event.clientY)
@@ -94,12 +134,9 @@ canvas.addEventListener('lostpointercapture', event => {
 
 window.addEventListener('blur', cancelInput)
 controls.addEventListener('beforetoggle', cancelInput)
+picker.addEventListener('beforetoggle', cancelInput)
 pause.addEventListener('click', () => setPaused(!paused))
 motion.addEventListener('change', () => setPaused(motion.matches))
 darkMode.addEventListener('change', draw)
 window.addEventListener('resize', resize)
-controls.querySelector('#' + theme).hidden = false
-canvas.dataset.theme = theme
-game.hidden = false
-resize()
 setPaused(paused)

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Snake pointer</title>
+
+  <g id="outlines" fill="#202020" stroke="#fff" stroke-width="2" paint-order="stroke fill">
+    <polygon id="arrow-outline"
+             points="2,2 5,2 5,4 7,4 7,6 9,6 9,8 11,8
+                     11,10 13,10 13,12 15,12 15,14 17,14 17,16
+                     11,16 11,18 9,18 9,20 7,20 7,22 5,22 5,24 2,24"/>
+    <path id="snake-outline" d="M20 9H26V11H28V15H30V14H31V16H30V17H31V19H30V18H26V19H25V21H23V23H18V24H25V22H27V20H30V26H28V28H26V30H13V28H11V19H13V17H18V11H20Z"/>
+  </g>
+
+  <polygon id="arrow" fill="#fff"
+           points="4,5 5,5 5,6 7,6 7,8 9,8 9,10 11,10 11,12 13,12 13,14
+                   9,14 9,16 7,16 7,18 5,18 5,20 4,20"/>
+
+  <path id="shadow" fill="#787878" d="M20 11H26V17H23V21H16V25H26V24H28V26H26V28H15V26H13V19H20Z"/>
+  <path id="body" fill="#ccc" d="M20 11H26V16H22V20H15V25H26V27H15V26H13V19H20Z"/>
+  <path id="highlight" fill="#fff" d="M20 11H23V12H21V14H20Z M13 19H17V20H14V22H13Z"/>
+  <rect id="eye" x="23" y="13" width="2" height="2" fill="#202020"/>
+</svg>

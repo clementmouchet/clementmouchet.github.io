@@ -1,13 +1,15 @@
-// Only fetch the chosen game's code on each visit.
-export const themes = {
-  blocks: () => import('./blocks.js'),
-  bricks: () => import('./bricks.js'),
-  pong: () => import('./pong.js'),
-  invaders: () => import('./invaders.js'),
+// Keep the picker's order and load only the chosen game for this version.
+const games = ['blocks', 'bricks', 'pong', 'invaders', 'snake', 'lemmings']
+const version = new URL(import.meta.url).search
+export const themes = Object.fromEntries(games.map(name => [
+  name, () => import(`./${name}.js${version}`),
+]))
+
+export function shuffleTheme(current) {
+  const names = games.filter(name => name !== current)
+  return names[Math.floor(Math.random() * names.length)]
 }
 
 export function chooseTheme(requested) {
-  if (Object.hasOwn(themes, requested)) return requested
-  const names = Object.keys(themes)
-  return names[Math.floor(Math.random() * names.length)]
+  return Object.hasOwn(themes, requested) ? requested : shuffleTheme()
 }

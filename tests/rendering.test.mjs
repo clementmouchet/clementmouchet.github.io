@@ -8,8 +8,10 @@ test('all games draw crisp grayscale sprites during autoplay and player control'
   const ctx = {
     scale() {}, save() {}, restore() {},
     fillRect() { this.painted = true },
-    drawImage() {
+    drawImage(image, x, y, width, height) {
       assert.equal(this.imageSmoothingEnabled, false)
+      assert.ok(image.width > 0 && image.height > 0)
+      assert.ok([x, y, width, height].every(Number.isFinite))
       this.painted = true
     },
     set fillStyle(color) { assert.match(color, gray) },

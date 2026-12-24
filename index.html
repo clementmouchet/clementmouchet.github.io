@@ -39,8 +39,8 @@
   <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml">
   <link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
   <link href="/site.webmanifest" rel="manifest">
-  <link href="src/style.css?v=4" rel="stylesheet">
-  <script src="src/main.js?v=3" type="module"></script>
+  <link href="src/style.css?v=7" rel="stylesheet">
+  <script src="src/main.js?v=6" type="module"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -87,10 +87,24 @@
         <use href="assets/icons/play.svg#play" id="play"/>
       </svg>
     </button>
+    <button aria-label="Shuffle games" id="shuffle" popovertarget="games" title="Shuffle games">
+      <svg aria-hidden="true" height="21" viewBox="0 0 24 24" width="21">
+        <use href="assets/icons/shuffle.svg#shuffle"/>
+      </svg>
+    </button>
     <button aria-label="Game controls" id="help" popovertarget="controls" title="Game controls">
       <svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
         <use href="assets/icons/keyboard.svg#keyboard"/>
       </svg>
+    </button>
+  </div>
+  <div aria-label="Choose a game" id="games" popover role="group">
+    <div id="choices"></div>
+    <button aria-label="Shuffle" id="random">
+      <svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16">
+        <use href="assets/icons/shuffle.svg#shuffle"/>
+      </svg>
+      Shuffle
     </button>
   </div>
   <aside aria-label="Game controls" id="controls" popover>
@@ -137,6 +151,28 @@
         <dd><kbd>Space</kbd></dd>
       </dl>
       <p>Tap or drag to aim and fire. Hold to keep firing. Autoplay resumes when you stop.</p>
+    </div>
+    <div hidden id="snake">
+      <strong>Snake</strong>
+      <dl>
+        <dt>Steer</dt>
+        <dd><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dd>
+        <dt>Or use</dt>
+        <dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dd>
+      </dl>
+      <p>Swipe or tap to steer. Eat apples to grow, wrap around the edges and avoid your tail. Autoplay resumes when you stop.</p>
+    </div>
+    <div hidden id="lemmings">
+      <strong>Minifigure brigade</strong>
+      <dl>
+        <dt>Bridge top gap</dt>
+        <dd><kbd>↑</kbd></dd>
+        <dt>Bridge bottom gap</dt>
+        <dd><kbd>↓</kbd></dd>
+        <dt>Turn next figure</dt>
+        <dd><kbd>Space</kbd></dd>
+      </dl>
+      <p>Tap a gap to build a bridge for three figures. Tap each figure as it lands to turn it toward the exit. Autoplay resumes when you stop.</p>
     </div>
   </aside>
 </header>

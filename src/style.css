@@ -50,6 +50,14 @@ canvas[data-theme="invaders"] {
     cursor: url("../assets/cursors/invaders.svg") 16 16, crosshair
 }
 
+canvas[data-theme="snake"] {
+    cursor: url("../assets/cursors/snake.svg") 2 2, crosshair
+}
+
+canvas[data-theme="lemmings"] {
+    cursor: url("../assets/cursors/lemmings.svg?v=2") 2 2, pointer
+}
+
 .paused canvas {
     cursor: auto
 }
@@ -166,13 +174,11 @@ button:active, a:active {
     transform: scale(.97)
 }
 
-/* Game instructions */
-#controls {
+/* Game picker and instructions */
+#games, #controls {
     margin: 0;
     inset: calc(var(--top) + 56px) max(env(safe-area-inset-right), var(--edge)) auto auto;
     max-height: calc(100dvh - var(--top) - 72px);
-    width: min(320px, 100% - 2 * var(--edge));
-    padding: 22px;
     color: inherit;
     background: light-dark(#fff, #171b29);
     border: 1px solid var(--border);
@@ -183,9 +189,41 @@ button:active, a:active {
 }
 
 @supports not selector(:popover-open) {
-    #controls, #help {
+    #controls, #help, #games, #shuffle {
         display: none
     }
+}
+
+#games {
+    padding: 12px
+}
+
+#choices {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 8px
+}
+
+#choices button, #random {
+    font: inherit;
+    font-weight: 600
+}
+
+#choices button[aria-pressed="true"], header:has(#games:popover-open) #shuffle {
+    color: var(--mint);
+    border-color: var(--mint);
+    background: light-dark(#00846910, #5cf4c614);
+}
+
+#random {
+    width: 100%;
+    gap: 8px;
+    margin-top: 8px
+}
+
+#controls {
+    width: min(320px, 100% - 2 * var(--edge));
+    padding: 22px;
 }
 
 #controls strong {

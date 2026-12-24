@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Minifigure brigade pointer</title>
+
+  <g id="outlines" fill="#202020" stroke="#fff" stroke-width="2" paint-order="stroke fill">
+    <polygon id="arrow-outline"
+             points="2,2 5,2 5,4 7,4 7,6 9,6 9,8 11,8
+                     11,10 13,10 13,12 15,12 15,14 17,14 17,16
+                     11,16 11,18 9,18 9,20 7,20 7,22 5,22 5,24 2,24"/>
+    <path id="minifigure-outline" d="M17 8H23V10H25V18H26V13H31V21H30V22H25V30H15V27H10V21H11V19H13V18H15V10H17Z"/>
+  </g>
+
+  <polygon id="arrow" fill="#fff"
+           points="4,5 5,5 5,6 7,6 7,8 9,8 9,10 11,10 11,12 13,12 13,14
+                   9,14 9,16 7,16 7,18 5,18 5,20 4,20"/>
+
+  <g id="head">
+    <rect id="stud" x="18" y="9" width="4" height="2" fill="#ccc"/>
+    <rect x="16" y="11" width="8" height="7" fill="#ccc"/>
+    <rect x="16" y="11" width="7" height="6" fill="#fff"/>
+    <path id="eyes" fill="#202020" d="M17 13H18V14H17Z M21 13H22V14H21Z"/>
+    <path id="smile" fill="#202020" d="M17 15H18V16H17Z M18 16H21V17H18Z M21 15H22V16H21Z"/>
+  </g>
+  <g id="shirt">
+    <path id="sleeves" fill="#949494" d="M12 20H15V23H12Z M25 19H27V17H30V20H29V21H25Z"/>
+    <path id="hands" fill="#fff" d="M11 24H14V26H13V25H12V26H11Z M27 14H28V15H29V14H30V17H27Z"/>
+    <rect x="16" y="19" width="8" height="5" fill="#787878"/>
+    <path id="terminal-prompt" fill="#fff" d="M17 20H18V21H17Z M18 21H19V22H18Z M17 22H18V23H17Z M20 22H23V23H20Z"/>
+  </g>
+  <g id="trousers">
+    <path fill="#5c5c5c" d="M16 25H24V29H21V26H19V29H16Z"/>
+    <path fill="#ccc" d="M16 25H24V26H16Z M16 28H19V29H16Z M21 28H24V29H21Z"/>
+  </g>
+</svg>
